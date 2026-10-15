@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# shadcn/ui Starter
 
-## Getting Started
+A fresh Next.js starter with TypeScript, Tailwind CSS v4 and [shadcn/ui](https://ui.shadcn.com), plus a light/dark/system theme toggle.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, `src/` directory, Turbopack)
+- React 19, TypeScript
+- Tailwind CSS v4 with `tw-animate-css`
+- shadcn/ui, New York style, neutral base color, CSS variables (`src/app/globals.css`)
+- `next-themes` for dark mode, `sonner` for toasts, `lucide-react` icons
+
+Included components (in `src/components/ui`): badge, button, card, dialog, dropdown-menu, input, label, separator, sonner.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The home page (`src/app/page.tsx`) shows every included component in use.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Adding components
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx shadcn@latest add tabs table sheet
+```
 
-## Learn More
+Components land in `src/components/ui` and import `cn` from `@/lib/utils`.
 
-To learn more about Next.js, take a look at the following resources:
+## Theming
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Colors, radius and chart/sidebar tokens are CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark). Change them there, or paste a theme from [ui.shadcn.com/themes](https://ui.shadcn.com/themes).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The theme toggle lives in `src/components/mode-toggle.tsx` and the provider in `src/components/theme-provider.tsx`.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
