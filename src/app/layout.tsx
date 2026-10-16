@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <TooltipProvider>
             <SidebarProvider>
               <AppSidebar />
-              <SidebarInset>{children}</SidebarInset>
+              <SidebarInset className="min-w-0">{children}</SidebarInset>
             </SidebarProvider>
           </TooltipProvider>
           <Toaster />
