@@ -5,6 +5,7 @@ import { ArrowRight, Inbox } from "lucide-react"
 import { Page, PageHeader } from "@/components/moneiva/page-header"
 import { AgentStrip } from "@/components/moneiva/home/agent-strip"
 import { PeriodMenu } from "@/components/moneiva/home/period-menu"
+import { Wins } from "@/components/moneiva/home/wins"
 import { StageBoard, StageBoardFromParams } from "@/components/moneiva/home/stage-board"
 import { Button } from "@/components/ui/button"
 
@@ -36,6 +37,8 @@ export default function HomePage() {
       </div>
 
       <AgentStrip />
+
+      <Wins />
 
       <section className="flex flex-col gap-3.5">
         <div className="flex flex-wrap items-end justify-between gap-2">

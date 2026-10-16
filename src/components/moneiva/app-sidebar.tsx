@@ -75,20 +75,9 @@ export function AppSidebar() {
   return (
     <Sidebar variant="inset" collapsible="icon">
       <SidebarHeader>
-        <div className="flex justify-center px-2 pt-2 pb-1 group-data-[collapsible=icon]:hidden">
+        <div className="flex justify-center px-2 pt-2 pb-3 group-data-[collapsible=icon]:hidden">
           <Image src="/moneiva-logo.png" alt="Moneiva" width={128} height={32} className="h-auto w-32" priority />
         </div>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" className="border bg-background">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[11px] font-semibold text-gray-600">
-                AL
-              </span>
-              <span className="truncate font-medium">Acme Logistics</span>
-              <ChevronsUpDown className="ml-auto text-muted-foreground" />
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
       </SidebarHeader>
       <SidebarContent className="gap-0">
         {NAV.map((group) => (
