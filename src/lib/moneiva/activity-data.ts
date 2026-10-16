@@ -69,7 +69,7 @@ export const FILTER_MENUS: { key: FilterKey; title: string; opts: string[] }[] =
 
 /** Where each row's call to action goes in Inbox. */
 export const INBOX_LINK: Record<string, string> = {
-  r0: "/inbox?item=c1",
+  r0: "/inbox?filter=call&item=c1",
   r1: "/inbox?item=r4",
   r3: "/inbox?item=r2",
   r4: "/inbox?item=r1",

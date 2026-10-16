@@ -57,7 +57,7 @@ export const AGENTS: Agent[] = [
     outputs: [['Request type', true], ['Pickup number', true], ['PRO number', true], ['Next step', false], ['Escalation reason', false]], inputs: [] },
   { id: 'phone', name: 'Inbound phone line', kind: 'inbound', status: 'live', channel: 'Inbound calls · (555) 010-0345', address: '(555) 010-0345',
     desc: 'Answers the customer service line, gives pickup and delivery status, and books call backs.',
-    today: '9', todayLabel: 'calls today', needs: '1 call to return', needsHref: '/inbox?item=c1', workflow: 'In 1 automation', href: '/agents/phone',
+    today: '9', todayLabel: 'calls today', needs: '1 call to return', needsHref: '/inbox?filter=call&item=c1', workflow: 'In 1 automation', href: '/agents/phone',
     team: 'LTL customer service', language: 'English', language2: 'Spanish', tz: 'Central time (Chicago)', voice: 'Riley: female, warm, clear (default)', callName: 'Riley', callingFrom: 'Acme Logistics', fallback: 'Transfer to the customer service desk',
     greeting: 'Thanks for calling Acme Logistics. This is Riley. How can I help?',
     who: 'The voice of the customer service line. Friendly, short answers, and it says when it is passing a caller to a person.',

@@ -31,7 +31,7 @@ export const FLOWS: Record<AgentId, FlowStep[]> = {
     { kind: "Starts when", title: "Incoming call", sub: "To (555) 010-0345" },
     { kind: "Agent", title: "Riley answers", sub: "Finds the pickup or PRO and answers on the call" },
     { kind: "Check", title: "Could it help?", sub: "Yes: text a summary. No: transfer to the desk." },
-    { kind: "Action", title: "Call back if promised", sub: "Puts the call in Inbox for a person", link: "Open Inbox", href: "/inbox?item=c1" },
+    { kind: "Action", title: "Call back if promised", sub: "Puts the call in Inbox for a person", link: "Open Inbox", href: "/inbox?filter=call&item=c1" },
     { kind: "Record", title: "Log to Activity", sub: "Recording, transcript and summary" },
   ],
   check: [
