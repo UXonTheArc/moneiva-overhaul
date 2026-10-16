@@ -180,7 +180,7 @@ export function TypesTab({ agent }: { agent: Agent }) {
                     </Link>
                   </div>
                 </TableCell>
-                <TableCell className="text-muted-foreground">{t.stage === "Learn" ? "New" : `${t.of} emails`}</TableCell>
+                <TableCell className="text-muted-foreground">{t.stage === "Learn" ? "New" : `${t.of} ${agent.kind === "inbound" || agent.kind === "outbound" ? "calls" : agent.kind === "files" ? "files" : "emails"}`}</TableCell>
                 <TableCell>
                   <StageBadge stage={t.stage} />
                 </TableCell>
