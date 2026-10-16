@@ -1,9 +1,14 @@
-import { Page, PageHeader } from "@/components/moneiva/page-header"
+import { Suspense } from "react"
+
+import { AgentsList } from "@/components/moneiva/agents/agents-list"
+import { Page } from "@/components/moneiva/page-header"
 
 export default function AgentsPage() {
   return (
     <Page title="Agents">
-      <PageHeader title="Agents" description="Coming next." />
+      <Suspense>
+        <AgentsList />
+      </Suspense>
     </Page>
   )
 }
