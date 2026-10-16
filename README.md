@@ -1,5 +1,22 @@
 # shadcn/ui Starter
 
+## Moneiva mockup
+
+This branch holds a clickable mockup of the proposed Moneiva redesign. All names, emails and phone numbers are made up.
+
+Run `npm install`, then `npm run dev`, and open http://localhost:3000.
+
+| Nav group | Screens |
+| --- | --- |
+| Work | Home `/`, Inbox `/inbox`, Activity `/activity` |
+| Teach | Playbook `/playbook`, Training `/training` |
+| Build | Agents `/agents`, one agent `/agents/op` (also `phone`, `check`, `osd`, `cat`), Automations `/agents/automations`, Damage report follow-up `/agents/automations/damage-report` |
+| Management | Credentials, Users, Settings, KPI Charts (in the nav only, no screens yet) |
+
+Most states can be linked to directly, for example `/inbox?item=c1`, `/activity?item=r1`, `/playbook?tab=rules`, `/training?tab=shadow`, `/agents/op?tab=flow` and `/agents/automations/damage-report?tab=runs`. Nothing is saved; a reload resets every screen.
+
+Code lives in `src/app` (routes), `src/components/moneiva` (screens) and `src/lib/moneiva` (mock data).
+
 A fresh Next.js starter with TypeScript, Tailwind CSS v4 and [shadcn/ui](https://ui.shadcn.com), plus a light/dark/system theme toggle.
 
 ## Stack

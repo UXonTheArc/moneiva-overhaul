@@ -1,72 +1,61 @@
-import { ModeToggle } from "@/components/mode-toggle";
-import { DemoForm } from "@/components/demo-form";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
+import { Suspense } from "react"
+import Link from "next/link"
+import { ArrowRight, Inbox } from "lucide-react"
 
-export default function Home() {
+import { Page, PageHeader } from "@/components/moneiva/page-header"
+import { AgentStrip } from "@/components/moneiva/home/agent-strip"
+import { PeriodMenu } from "@/components/moneiva/home/period-menu"
+import { StageBoard, StageBoardFromParams } from "@/components/moneiva/home/stage-board"
+import { Button } from "@/components/ui/button"
+
+export default function HomePage() {
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="flex items-center justify-between border-b px-6 py-4">
-        <span className="font-semibold">shadcn/ui Starter</span>
-        <ModeToggle />
-      </header>
+    <Page title="Home">
+      <PageHeader
+        title="Good morning, Taylor"
+        description="What your agents did and what they need from your team."
+        actions={<PeriodMenu />}
+      />
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-6 py-16">
-        <section className="flex flex-col gap-4">
-          <Badge variant="secondary">Next.js · Tailwind v4 · shadcn/ui</Badge>
-          <h1 className="text-4xl font-semibold tracking-tight">
-            Start building.
-          </h1>
-          <p className="text-muted-foreground max-w-prose">
-            Edit <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">src/app/page.tsx</code>{" "}
-            to get going, and add components with{" "}
-            <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">npx shadcn@latest add</code>.
-          </p>
-        </section>
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 dark:border-amber-900 dark:bg-amber-950">
+        <span className="grid size-9 place-items-center rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
+          <Inbox className="size-[18px]" aria-hidden />
+        </span>
+        <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-0.5">
+          <span className="font-semibold">8 things need you</span>
+          <span className="text-amber-900 dark:text-amber-200">
+            4 replies to approve · 1 call to return · 3 new request types to name · oldest waiting 5 days
+          </span>
+        </div>
+        <Button asChild>
+          <Link href="/inbox">
+            Open Inbox
+            <ArrowRight />
+          </Link>
+        </Button>
+      </div>
 
-        <section className="flex flex-wrap gap-3">
-          <Button>Default</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="destructive">Destructive</Button>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="link">Open dialog</Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Hello from a dialog</DialogTitle>
-                <DialogDescription>
-                  Accessible, keyboard-friendly and themed with your CSS variables.
-                </DialogDescription>
-              </DialogHeader>
-              <DialogFooter>
-                <DialogClose asChild>
-                  <Button>Got it</Button>
-                </DialogClose>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        </section>
+      <AgentStrip />
 
-        <Separator />
-
-        <section className="max-w-sm">
-          <DemoForm />
-        </section>
-      </main>
-    </div>
-  );
+      <section className="flex flex-col gap-3.5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div className="flex flex-col gap-0.5">
+            <h2 className="text-lg font-medium">Where the Operator is with each request type</h2>
+            <span className="text-muted-foreground">
+              Each card is one request type. It earns its way from Learn to Autopilot, and your team decides when it moves.
+            </span>
+          </div>
+          <Button asChild variant="ghost" size="sm">
+            <Link href="/playbook">Open Playbook</Link>
+          </Button>
+        </div>
+        <Suspense fallback={<StageBoard />}>
+          <StageBoardFromParams />
+        </Suspense>
+        <span className="text-xs text-muted-foreground">
+          Last 30 days: 159 emails read, 82 in Learn, 40 in Shadow and 37 in Review. Counting since Sep 16, 2026.
+        </span>
+      </section>
+    </Page>
+  )
 }
