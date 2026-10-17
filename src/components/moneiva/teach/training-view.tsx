@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowRight, Check, ChevronDown, Loader, Plus, Search, StickyNote, ThumbsDown, Upload, User } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, Loader, MessageSquarePlus, Plus, Search, ThumbsDown, Upload, User } from "lucide-react"
 import { toast } from "sonner"
 
 import { cn } from "@/lib/utils"
@@ -22,6 +22,7 @@ import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { PageHeader } from "@/components/moneiva/page-header"
 import { ToneBadge, TONE_CLASS } from "@/components/moneiva/status"
 import {
@@ -545,29 +546,42 @@ function ThreadDetail({
                       <span className="flex-1">{a.text}</span>
                       {w ? <ToneBadge tone="red">Marked wrong: {w}</ToneBadge> : null}
                       <ToneBadge tone="muted">{a.kind}</ToneBadge>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label="Add a note"
-                        className="text-muted-foreground"
-                        onClick={() => openPop({ key, kind: "note" })}
-                      >
-                        <StickyNote />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label="Mark as wrong"
-                        aria-pressed={!!w}
-                        className={cn("text-muted-foreground", w && TONE_CLASS.red)}
-                        onClick={() => openPop({ key, kind: "down" })}
-                      >
-                        <ThumbsDown />
-                      </Button>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label="Add a note"
+                            className="text-muted-foreground hover:bg-sky-100 hover:text-blue-700 dark:hover:bg-sky-950 dark:hover:text-sky-300"
+                            onClick={() => openPop({ key, kind: "note" })}
+                          >
+                            <MessageSquarePlus />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Add a note - the Operator relearns from it</TooltipContent>
+                      </Tooltip>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label="Reject"
+                            aria-pressed={!!w}
+                            className={cn(
+                              "text-muted-foreground hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950 dark:hover:text-red-300",
+                              w && TONE_CLASS.red
+                            )}
+                            onClick={() => openPop({ key, kind: "down" })}
+                          >
+                            <ThumbsDown />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Reject - this is wrong</TooltipContent>
+                      </Tooltip>
                     </div>
                   </PopoverAnchor>
                   <PopoverContent align="end" className="flex w-80 flex-col gap-2.5 p-3.5">
-                    <span className="font-medium">{pop?.kind === "note" ? "Add a note" : "What is wrong with this action?"}</span>
+                    <span className="font-medium">{pop?.kind === "note" ? "Say what is wrong or missing - the AI relearns from your note." : "What is wrong with this action?"}</span>
                     {pop?.kind === "down" ? (
                       <RadioGroup value={reason} onValueChange={setReason} className="gap-0.5">
                         {WRONG_REASONS.map((r) => (
@@ -584,7 +598,9 @@ function ThreadDetail({
                     <Textarea
                       aria-label="Note"
                       placeholder={
-                        pop?.kind === "note" ? "Context for the Operator, like a detail it missed" : "What should it have done? (optional)"
+                        pop?.kind === "note"
+                          ? 'e.g. "It is dock D, not B - and they open the door ahead of arrival if you call."'
+                          : "What should it have done? (optional)"
                       }
                       className="min-h-16 resize-none text-[13px]"
                     />
@@ -592,9 +608,15 @@ function ThreadDetail({
                       <Button variant="ghost" size="sm" onClick={() => openPop(null)}>
                         Cancel
                       </Button>
-                      <Button size="sm" onClick={savePop}>
-                        Save
-                      </Button>
+                      {pop?.kind === "note" ? (
+                        <Button size="sm" onClick={savePop}>
+                          Saved Note
+                        </Button>
+                      ) : (
+                        <Button size="sm" variant="destructive" onClick={savePop}>
+                          Reject
+                        </Button>
+                      )}
                     </div>
                   </PopoverContent>
                 </Popover>
@@ -604,7 +626,7 @@ function ThreadDetail({
               <span className="block border-b border-border/60 py-3 text-muted-foreground">No suggested actions for this thread.</span>
             ) : null}
             <span className="block py-2.5 text-xs text-muted-foreground">
-              The note icon adds context without marking anything wrong. The thumbs down marks just that one action.
+              The note icon adds context without marking anything wrong. The thumbs down rejects just that one action.
             </span>
           </Card>
         </TabsContent>
