@@ -610,7 +610,7 @@ function ThreadDetail({
                       </Button>
                       {pop?.kind === "note" ? (
                         <Button size="sm" onClick={savePop}>
-                          Saved Note
+                          Save note
                         </Button>
                       ) : (
                         <Button size="sm" variant="destructive" onClick={savePop}>

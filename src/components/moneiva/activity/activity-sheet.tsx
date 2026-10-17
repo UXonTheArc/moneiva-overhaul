@@ -2,15 +2,18 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Check, Clock, ExternalLink, NotebookPen, Pause, Play, ThumbsDown, X } from "lucide-react"
+import { Check, Clock, ExternalLink, MessageSquarePlus, Pause, Play, ThumbsDown, X } from "lucide-react"
 import { toast } from "sonner"
 
 import { cn } from "@/lib/utils"
 import { AGENTS } from "@/lib/moneiva/agents-data"
 import { INBOX_LINK, type ActivityRow } from "@/lib/moneiva/activity-data"
+import { WRONG_REASONS } from "@/lib/moneiva/training-data"
 import { StageBadge, ToneBadge } from "@/components/moneiva/status"
 import { ActivityStatusBadge, ChannelIcon } from "@/components/moneiva/activity/activity-bits"
 import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
@@ -42,9 +45,20 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
+// Same note and reject controls as Training's Suggested actions.
 function Feedback() {
-  const [noting, setNoting] = React.useState(false)
+  const [mode, setMode] = React.useState<"note" | "reject" | null>(null)
   const [note, setNote] = React.useState("")
+  const [reason, setReason] = React.useState<string>(WRONG_REASONS[0])
+  const [rejected, setRejected] = React.useState(false)
+  const panel = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    if (mode) panel.current?.scrollIntoView({ block: "nearest", behavior: "smooth" })
+  }, [mode])
+  const toggle = (m: "note" | "reject") => {
+    setNote("")
+    setMode((cur) => (cur === m ? null : m))
+  }
   return (
     <div className="flex flex-col gap-3 border-t pt-3">
       <div className="flex items-center justify-between gap-2">
@@ -52,51 +66,100 @@ function Feedback() {
         <span className="inline-flex gap-0.5">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon-sm" aria-label="Add a note" onClick={() => setNoting((v) => !v)}>
-                <NotebookPen />
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Add a note"
+                aria-expanded={mode === "note"}
+                className={cn(
+                  "text-muted-foreground hover:bg-sky-100 hover:text-blue-700 dark:hover:bg-sky-950 dark:hover:text-sky-300",
+                  mode === "note" && "bg-sky-100 text-blue-700 dark:bg-sky-950 dark:text-sky-300"
+                )}
+                onClick={() => toggle("note")}
+              >
+                <MessageSquarePlus />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Add a note</TooltipContent>
+            <TooltipContent>Add a note - the Operator relearns from it</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label="Mark as wrong"
-                onClick={() => toast("Marked as wrong", { description: "Your team will see it in Training." })}
+                aria-label="Reject"
+                aria-pressed={rejected}
+                className={cn(
+                  "text-muted-foreground hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950 dark:hover:text-red-300",
+                  (rejected || mode === "reject") && "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300"
+                )}
+                onClick={() => toggle("reject")}
               >
                 <ThumbsDown />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Mark as wrong</TooltipContent>
+            <TooltipContent>Reject - this is wrong</TooltipContent>
           </Tooltip>
         </span>
       </div>
-      {noting ? (
-        <div className="flex flex-col gap-2">
+      {mode ? (
+        <div ref={panel} className="flex flex-col gap-2.5 rounded-lg border p-3.5">
+          <span className="font-medium">
+            {mode === "note" ? "Say what is wrong or missing - the AI relearns from your note." : "What is wrong with how this was handled?"}
+          </span>
+          {mode === "reject" ? (
+            <RadioGroup value={reason} onValueChange={setReason} className="gap-0.5">
+              {WRONG_REASONS.map((r) => (
+                <Label
+                  key={r}
+                  className="flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2 text-[13px] font-normal hover:bg-muted"
+                >
+                  <RadioGroupItem value={r} />
+                  {r}
+                </Label>
+              ))}
+            </RadioGroup>
+          ) : null}
           <Textarea
-            autoFocus
+            autoFocus={mode === "note"}
             aria-label="Note"
-            placeholder="What should the Operator know next time?"
+            placeholder={
+              mode === "note"
+                ? 'e.g. "It is dock D, not B - and they open the door ahead of arrival if you call."'
+                : "What should it have done? (optional)"
+            }
             value={note}
             onChange={(e) => setNote(e.target.value)}
+            className="min-h-16 resize-none text-[13px]"
           />
           <div className="flex justify-end gap-2">
-            <Button variant="outline" size="sm" onClick={() => setNoting(false)}>
+            <Button variant="ghost" size="sm" onClick={() => setMode(null)}>
               Cancel
             </Button>
-            <Button
-              size="sm"
-              disabled={!note.trim()}
-              onClick={() => {
-                toast.success("Note saved")
-                setNote("")
-                setNoting(false)
-              }}
-            >
-              Save note
-            </Button>
+            {mode === "note" ? (
+              <Button
+                size="sm"
+                disabled={!note.trim()}
+                onClick={() => {
+                  toast.success("Note saved", { description: "The Operator will relearn from it." })
+                  setMode(null)
+                }}
+              >
+                Save note
+              </Button>
+            ) : (
+              <Button
+                size="sm"
+                variant="destructive"
+                onClick={() => {
+                  setRejected(true)
+                  toast("Rejected", { description: `${reason}. Your team will see it in Training.` })
+                  setMode(null)
+                }}
+              >
+                Reject
+              </Button>
+            )}
           </div>
         </div>
       ) : null}
