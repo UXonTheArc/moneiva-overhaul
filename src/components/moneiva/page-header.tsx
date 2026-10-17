@@ -4,10 +4,10 @@ import type { ReactNode } from "react"
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 
-/** The thin bar at the top of the content area: sidebar toggle plus the page name. */
+/** The thin bar at the top of the content area: sidebar toggle plus the page name. Sticky, so it stays put when a phone restores scroll on refresh. */
 export function TopBar({ title }: { title: string }) {
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
+    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
       <SidebarTrigger className="-ml-1" />
       <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
       <span className="text-sm font-medium">{title}</span>
