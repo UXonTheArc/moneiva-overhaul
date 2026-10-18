@@ -93,7 +93,43 @@ export function AutomationsList() {
         <p className="-mt-2 text-[13px] text-muted-foreground">Archived automations never run. Restore one to edit it or turn it back on.</p>
       ) : null}
 
-      <Card className="gap-0 py-0 [contain:inline-size]">
+      <div className="flex flex-col gap-3 md:hidden">
+        {rows.map((r) => {
+          const s = statusOf(r)
+          return (
+            <Card key={r.id} className="gap-3 p-4">
+              <div className="flex items-start gap-3">
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5 leading-snug">
+                  {r.href ? (
+                    <Link href={r.href} className="text-[15px] font-semibold hover:underline">
+                      {r.name}
+                    </Link>
+                  ) : (
+                    <span className="text-[15px] font-semibold">{r.name}</span>
+                  )}
+                  <span className="text-[13px] text-muted-foreground">{r.desc}</span>
+                </span>
+                <RowMenu r={r} status={s} onOpen={open} onMove={move} />
+              </div>
+              <span className="flex flex-wrap items-center gap-1.5 text-[13px]">
+                <StatusDot status={s} className={s === "archived" ? "text-muted-foreground" : undefined} />
+                {r.draft && s !== "archived" ? <ToneBadge tone="blue">Draft changes</ToneBadge> : null}
+              </span>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 border-t pt-3 text-[13px]">
+                <dt className="text-muted-foreground">Starts when</dt>
+                <dd>{r.trigger}</dd>
+                <dt className="text-muted-foreground">Agents</dt>
+                <dd>{r.agents}</dd>
+                <dt className="text-muted-foreground">{s === "archived" ? "Archived" : "Last run"}</dt>
+                <dd>{s === "archived" ? (r.archivedOn ?? "Archived today") : r.last}</dd>
+              </dl>
+            </Card>
+          )
+        })}
+        {rows.length === 0 ? <p className="py-8 text-center text-muted-foreground">No automations match.</p> : null}
+      </div>
+
+      <Card className="hidden gap-0 py-0 [contain:inline-size] md:flex">
         <Table>
           <TableHeader>
             <TableRow>
@@ -134,37 +170,7 @@ export function AutomationsList() {
                   <TableCell className="text-[13px] whitespace-normal">{r.agents}</TableCell>
                   <TableCell className="text-muted-foreground">{s === "archived" ? (r.archivedOn ?? "Archived today") : r.last}</TableCell>
                   <TableCell className="pr-4 text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon-sm" aria-label={`More actions for ${r.name}`} className="data-[state=open]:bg-accent">
-                          <Ellipsis />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="w-[220px]">
-                        {s === "archived" ? (
-                          <>
-                            <MenuItem label="Restore" sub="Comes back as Off" onSelect={() => move(r, "off", `${r.name} restored. It is off until you turn it on.`)} />
-                            <MenuItem label="Duplicate" />
-                            <DropdownMenuSeparator />
-                            <MenuItem label="Delete forever" sub="Its run history is deleted too" danger />
-                          </>
-                        ) : (
-                          <>
-                            <MenuItem label="Open" onSelect={() => open(r)} />
-                            <MenuItem label="Edit canvas" onSelect={() => open(r, "?tab=canvas&edit=1")} />
-                            <MenuItem label="Duplicate" />
-                            <MenuItem label="Rename" />
-                            {s === "live" ? (
-                              <MenuItem label="Turn off" sub="Stops new runs. Runs in progress finish." onSelect={() => move(r, "off", `${r.name} turned off.`)} />
-                            ) : (
-                              <MenuItem label="Turn on" sub="Uses the published version" onSelect={() => move(r, "live", `${r.name} is live.`)} />
-                            )}
-                            <DropdownMenuSeparator />
-                            <MenuItem label="Archive" sub="Turns it off and hides it here" danger onSelect={() => move(r, "archived", `${r.name} archived.`)} />
-                          </>
-                        )}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <RowMenu r={r} status={s} onOpen={open} onMove={move} />
                   </TableCell>
                 </TableRow>
               )
@@ -180,5 +186,51 @@ export function AutomationsList() {
         </Table>
       </Card>
     </>
+  )
+}
+
+function RowMenu({
+  r,
+  status: s,
+  onOpen: open,
+  onMove: move,
+}: {
+  r: AutomationRow
+  status: AgentStatus
+  onOpen: (r: AutomationRow, extra?: string) => void
+  onMove: (r: AutomationRow, to: AgentStatus, msg: string) => void
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon-sm" aria-label={`More actions for ${r.name}`} className="data-[state=open]:bg-accent">
+          <Ellipsis />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-[220px]">
+        {s === "archived" ? (
+          <>
+            <MenuItem label="Restore" sub="Comes back as Off" onSelect={() => move(r, "off", `${r.name} restored. It is off until you turn it on.`)} />
+            <MenuItem label="Duplicate" />
+            <DropdownMenuSeparator />
+            <MenuItem label="Delete forever" sub="Its run history is deleted too" danger />
+          </>
+        ) : (
+          <>
+            <MenuItem label="Open" onSelect={() => open(r)} />
+            <MenuItem label="Edit canvas" onSelect={() => open(r, "?tab=canvas&edit=1")} />
+            <MenuItem label="Duplicate" />
+            <MenuItem label="Rename" />
+            {s === "live" ? (
+              <MenuItem label="Turn off" sub="Stops new runs. Runs in progress finish." onSelect={() => move(r, "off", `${r.name} turned off.`)} />
+            ) : (
+              <MenuItem label="Turn on" sub="Uses the published version" onSelect={() => move(r, "live", `${r.name} is live.`)} />
+            )}
+            <DropdownMenuSeparator />
+            <MenuItem label="Archive" sub="Turns it off and hides it here" danger onSelect={() => move(r, "archived", `${r.name} archived.`)} />
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
