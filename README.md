@@ -1,8 +1,8 @@
-# shadcn/ui Starter
+# Moneiva Overhaul
 
 ## Moneiva mockup
 
-This branch holds a clickable mockup of the proposed Moneiva redesign. All names, emails and phone numbers are made up.
+A clickable mockup of the proposed Moneiva redesign, the "Overhaul" version. Live at https://moneiva-overhaul.vercel.app. The smaller "Cleanup" version is in [moneiva-cleanup](https://github.com/UXonTheArc/moneiva-cleanup). All names, emails and phone numbers are made up.
 
 Run `npm install`, then `npm run dev`, and open http://localhost:3000.
 
