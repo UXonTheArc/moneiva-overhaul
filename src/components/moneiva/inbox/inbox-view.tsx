@@ -222,7 +222,7 @@ export function InboxView({ initial }: { initial: InboxInitial }) {
               onValueChange={(v) => pickFilter(v as Filter)}
               className="min-w-0 max-w-full"
             >
-              <TabsList className="max-w-full justify-start overflow-x-auto">
+              <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none">
                 {FILTERS.map((f) => (
                   <TabsTrigger key={f.id} value={f.id} className="gap-2 px-3">
                     {f.label}
@@ -404,13 +404,13 @@ export function InboxView({ initial }: { initial: InboxInitial }) {
             ) : null}
 
             <div className="px-6 pt-4">
-              <div className="w-0 min-w-full overflow-x-auto">
+              <div className="w-0 min-w-full overflow-x-auto overflow-y-hidden scrollbar-none">
                 <Tabs
                   value={sub}
                   onValueChange={(v) => setSub(v as Sub)}
                   className="min-w-0 max-w-full"
                 >
-                  <TabsList className="max-w-full justify-start overflow-x-auto">
+                  <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none">
                     {SUBS[cur.kind].map((s) => (
                       <TabsTrigger
                         key={s.id}

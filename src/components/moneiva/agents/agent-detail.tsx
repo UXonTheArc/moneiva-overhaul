@@ -122,7 +122,7 @@ export function AgentDetail({ id }: { id: AgentId }) {
 
       <Tabs value={tab} onValueChange={goTab} className="gap-5 [contain:inline-size]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <TabsList className="max-w-full justify-start overflow-x-auto">
+          <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none">
             <TabsTrigger value="profile">Profile</TabsTrigger>
             <TabsTrigger value="types">
               Request types<span className="ml-1 rounded-md bg-muted px-1.5 text-xs leading-[18px] text-muted-foreground">{typeCount}</span>
