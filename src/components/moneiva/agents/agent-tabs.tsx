@@ -259,16 +259,16 @@ export function FlowTab({
               </div>
             ))}
           </Section>
-          <Section title="Used in automations" sub="Automations hand work to this agent, or pick up what it finishes.">
+          <Section title="Used in workflows" sub="Workflows hand work to this agent, or pick up what it finishes.">
             {used.map((u) => (
               <Link key={u.name} href={u.href} className="flex flex-col gap-0.5 rounded-lg border px-3 py-2.5 hover:bg-accent/50">
                 <span className="font-medium">{u.name}</span>
                 <span className="text-xs text-muted-foreground">{u.sub}</span>
               </Link>
             ))}
-            {used.length === 0 ? <span className="text-[13px] text-muted-foreground">Not used in any automation.</span> : null}
-            <Link href="/agents/automations" className="text-[13px] text-blue-600 hover:underline dark:text-blue-400">
-              See all automations
+            {used.length === 0 ? <span className="text-[13px] text-muted-foreground">Not used in any workflow.</span> : null}
+            <Link href="/workflows" className="text-[13px] text-blue-600 hover:underline dark:text-blue-400">
+              See all workflows
             </Link>
           </Section>
           <Button variant="outline" className="self-start" asChild>

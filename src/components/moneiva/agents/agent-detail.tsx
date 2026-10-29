@@ -92,7 +92,7 @@ export function AgentDetail({ id }: { id: AgentId }) {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-[230px]">
                 <MenuItem label="History" sub="Every change, who made it, and when" />
-                <MenuItem label="Automations that use it" onSelect={() => goTab("flow")} />
+                <MenuItem label="Workflows that use it" onSelect={() => goTab("flow")} />
                 <MenuItem label="Duplicate" />
                 <DropdownMenuSeparator />
                 <MenuItem label="Delete agent" sub="Its history stays in Activity" danger />

@@ -22,7 +22,6 @@ import type { AgentStatus } from "@/lib/moneiva/data"
 import { CreateAgentDialog } from "./create-agent-dialog"
 import { KindIcon } from "./kind-icon"
 import { MenuItem } from "./menus"
-import { SectionTabs } from "./section-tabs"
 import { useQuery } from "./use-query"
 
 export function AgentsList() {
@@ -48,7 +47,6 @@ export function AgentsList() {
           </Button>
         }
       />
-      <SectionTabs active="agents" />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {AGENTS.map((a) => (
           <AgentCard key={a.id} agent={a} status={moved[a.id] ?? a.status} onStatus={setStatus} />

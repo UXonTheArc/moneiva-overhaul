@@ -57,7 +57,7 @@ export function PageHeader({
             {description ? <p className="text-gray-600 dark:text-gray-400">{description}</p> : null}
           </div>
         </div>
-        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+        {actions ? <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2">{actions}</div> : null}
       </div>
     </div>
   )

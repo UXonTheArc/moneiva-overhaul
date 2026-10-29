@@ -65,7 +65,18 @@ export const LEARN_INBOX_ITEM: Record<string, string> = {
   "Freight charges on an existing shipment": "n3",
 }
 
-export const EMAIL_HISTORY = {
-  name: "Your email history",
-  meta: "Gmail · imported Sep 16 by Taylor Morgan · 8 facts learned",
+/** What each document taught the Operator, so people can check it line by line. */
+export const factsFrom = (doc: string) => KNOWS.flatMap((g) => g.facts.filter((f) => f.src === doc).map((f) => ({ ...f, group: g.name })))
+
+/** The document the mockup "uploads" when someone clicks Upload documents. */
+export const NEW_DOC = {
+  name: "Holiday closures 2026.pdf",
+  kind: "PDF",
+  facts: [
+    { text: "All docks are closed on Thanksgiving Day, Nov 26.", group: "Sites and docks" },
+    { text: "Pickups booked for Nov 27 run on a half-day schedule, 8:00 AM to 12:00 PM.", group: "Sites and docks" },
+    { text: "The Miami dock is closed Dec 24 to Dec 26.", group: "Sites and docks" },
+    { text: "Customers get a holiday notice 5 business days before a closure.", group: "How carriers work" },
+  ],
 }
+

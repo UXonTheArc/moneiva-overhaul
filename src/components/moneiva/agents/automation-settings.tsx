@@ -28,7 +28,7 @@ export function AutomationSettings({ onArchive }: { onArchive: () => void }) {
       ))}
       <Card className="flex-row flex-wrap items-center justify-between gap-4 border-red-200 px-[22px] py-5 dark:border-red-900">
         <div className="flex flex-col gap-0.5">
-          <h2 className="font-semibold">Archive this automation</h2>
+          <h2 className="font-semibold">Archive this workflow</h2>
           <p className="text-[13px] text-muted-foreground">It stops running and moves to the Archived tab. Its run history stays.</p>
         </div>
         <Button variant="destructive" onClick={onArchive}>

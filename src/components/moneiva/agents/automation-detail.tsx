@@ -96,7 +96,7 @@ export function AutomationDetail() {
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Agents", href: "/agents" }, { label: "Automations", href: "/agents/automations" }, { label: DAMAGE_REPORT.name }]}
+        crumbs={[{ label: "Workflows", href: "/workflows" }, { label: DAMAGE_REPORT.name }]}
         title={DAMAGE_REPORT.name}
         description={DAMAGE_REPORT.description}
         actions={

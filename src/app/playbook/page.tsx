@@ -15,8 +15,9 @@ async function PlaybookFromUrl({ searchParams }: { searchParams: SearchParams })
   const stageParam = one(sp.stage)
   const stage = STAGES.includes(stageParam as Stage) ? (stageParam as Stage) : "All"
   const type = one(sp.type) ?? null
+  const doc = one(sp.doc) ?? null
   // key: a link to another stage, type or tab from inside the page starts fresh from the URL
-  return <PlaybookView key={`${tab}|${stage}|${type}`} initialTab={tab} initialStage={stage} initialType={type} />
+  return <PlaybookView key={`${tab}|${stage}|${type}|${doc}`} initialTab={tab} initialStage={stage} initialType={type} initialDoc={doc} />
 }
 
 export default function PlaybookPage({ searchParams }: { searchParams: SearchParams }) {

@@ -23,7 +23,6 @@ import { AUTOMATIONS, AUTOMATION_FILTERS, type AutomationFilter, type Automation
 import type { AgentStatus } from "@/lib/moneiva/data"
 
 import { MenuItem } from "./menus"
-import { SectionTabs } from "./section-tabs"
 import { useQuery } from "./use-query"
 
 const COUNT_CLASS = "ml-1 rounded-md bg-muted px-1.5 text-xs leading-[18px] text-muted-foreground"
@@ -50,21 +49,20 @@ export function AutomationsList() {
   }
   const open = (r: AutomationRow, extra = "") => {
     if (r.href) router.push(r.href + extra)
-    else toast(`${r.name} is not part of this mockup. Open Damage report follow-up to see an automation.`)
+    else toast(`${r.name} is not part of this mockup. Open Damage report follow-up to see a workflow.`)
   }
 
   return (
     <>
       <PageHeader
-        title="Agents"
-        description="Automations hand work from one agent to the next, or run on a schedule. Each agent's own steps live on its How it runs tab."
+        title="Workflows"
+        description="Workflows move work along when something happens or on a schedule. They can hand work between agents, use one agent, or run with no agent at all."
         actions={
-          <Button onClick={() => toast("Starting a new automation is not part of this mockup. Open Damage report follow-up to see one.")}>
-            <Plus /> New automation
+          <Button onClick={() => toast("Starting a new workflow is not part of this mockup. Open Damage report follow-up to see one.")}>
+            <Plus /> New workflow
           </Button>
         }
       />
-      <SectionTabs active="automations" />
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="relative max-w-[360px] flex-[1_1_260px]">
@@ -72,13 +70,13 @@ export function AutomationsList() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search automations"
-            aria-label="Search automations"
+            placeholder="Search workflows"
+            aria-label="Search workflows"
             className="pl-9"
           />
         </div>
         <Tabs value={filter} onValueChange={(v) => q.set({ filter: v === "all" ? null : v })}>
-          <TabsList aria-label="Filter automations">
+          <TabsList aria-label="Filter workflows">
             {AUTOMATION_FILTERS.map((f) => (
               <TabsTrigger key={f.value} value={f.value}>
                 {f.label}
@@ -90,7 +88,7 @@ export function AutomationsList() {
       </div>
 
       {filter === "archived" ? (
-        <p className="-mt-2 text-[13px] text-muted-foreground">Archived automations never run. Restore one to edit it or turn it back on.</p>
+        <p className="-mt-2 text-[13px] text-muted-foreground">Archived workflows never run. Restore one to edit it or turn it back on.</p>
       ) : null}
 
       <div className="flex flex-col gap-3 md:hidden">
@@ -119,14 +117,14 @@ export function AutomationsList() {
                 <dt className="text-muted-foreground">Starts when</dt>
                 <dd>{r.trigger}</dd>
                 <dt className="text-muted-foreground">Agents</dt>
-                <dd>{r.agents}</dd>
+                <dd className={r.agents === "No agent" ? "text-muted-foreground" : undefined}>{r.agents}</dd>
                 <dt className="text-muted-foreground">{s === "archived" ? "Archived" : "Last run"}</dt>
                 <dd>{s === "archived" ? (r.archivedOn ?? "Archived today") : r.last}</dd>
               </dl>
             </Card>
           )
         })}
-        {rows.length === 0 ? <p className="py-8 text-center text-muted-foreground">No automations match.</p> : null}
+        {rows.length === 0 ? <p className="py-8 text-center text-muted-foreground">No workflows match.</p> : null}
       </div>
 
       <Card className="hidden gap-0 py-0 [contain:inline-size] md:flex">
@@ -167,7 +165,7 @@ export function AutomationsList() {
                       {r.draft && s !== "archived" ? <ToneBadge tone="blue">Draft changes</ToneBadge> : null}
                     </span>
                   </TableCell>
-                  <TableCell className="text-[13px] whitespace-normal">{r.agents}</TableCell>
+                  <TableCell className={`text-[13px] whitespace-normal ${r.agents === "No agent" ? "text-muted-foreground" : ""}`}>{r.agents}</TableCell>
                   <TableCell className="text-muted-foreground">{s === "archived" ? (r.archivedOn ?? "Archived today") : r.last}</TableCell>
                   <TableCell className="pr-4 text-right">
                     <RowMenu r={r} status={s} onOpen={open} onMove={move} />
@@ -178,7 +176,7 @@ export function AutomationsList() {
             {rows.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
-                  No automations match.
+                  No workflows match.
                 </TableCell>
               </TableRow>
             ) : null}

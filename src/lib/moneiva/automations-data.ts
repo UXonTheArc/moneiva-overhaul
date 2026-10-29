@@ -1,4 +1,4 @@
-// Automations: jobs that hand work from one agent to the next, or run on a schedule. All synthetic.
+// Workflows: work that moves on a trigger or a schedule, with or without agents. All synthetic.
 import type { AgentStatus } from "./data"
 import type { Tone } from "@/components/moneiva/status"
 
@@ -16,9 +16,10 @@ export type AutomationRow = {
 }
 
 export const AUTOMATIONS: AutomationRow[] = [
-  { id: "osd", name: "Damage report follow-up", desc: "Reads the report, calls the site, then tells claims or the customer", agents: "The Operator, OS&D check calls", trigger: "New email with an OS&D report", status: "live", last: "Couldn't finish, 7:10 AM", href: "/agents/automations/damage-report" },
+  { id: "osd", name: "Damage report follow-up", desc: "Reads the report, calls the site, then tells claims or the customer", agents: "The Operator, OS&D check calls", trigger: "New email with an OS&D report", status: "live", last: "Couldn't finish, 7:10 AM", href: "/workflows/damage-report" },
   { id: "late", name: "Late load updates", desc: "Gets a new ETA from the carrier and emails the customer", agents: "Carrier check calls, The Operator", trigger: "Weekdays at 9 AM and 2 PM", status: "live", last: "2 hours ago" },
   { id: "missed", name: "Missed call follow-up", desc: "Emails callers who left a voicemail after hours", agents: "Inbound phone line, The Operator", trigger: "Voicemail left after hours", status: "live", draft: true, last: "7:05 AM today" },
+  { id: "latepickup", name: "Late pickup alert", desc: "Emails the dispatcher when a pickup is 2 hours late in Acme", agents: "No agent", trigger: "Pickup 2 hours late in Acme", status: "live", last: "Yesterday, 3:40 PM" },
   { id: "kpi", name: "Weekly KPI email", desc: "Sends last week's numbers to the team leads", agents: "No agent", trigger: "Mondays at 7 AM", status: "off", last: "Never" },
   { id: "dedup", name: "Duplicate email test", desc: "Tried merging repeat emails before the Operator read them", agents: "The Operator", trigger: "New email to service@example.test", status: "archived", last: "Aug 28", archivedOn: "Archived Sep 2 by Taylor Morgan" },
   { id: "holiday", name: "Holiday auto-reply", desc: "Told senders the desk was closed", agents: "No agent", trigger: "Dec 24 to Jan 2", status: "archived", last: "Jan 2", archivedOn: "Archived Jan 3 by Taylor Morgan" },
@@ -132,7 +133,7 @@ export const RUN_PERIODS = ["Last 7 days", "Last 30 days", "Last 90 days"]
 export type SettingField = { label: string; value: string; options?: string[]; hint?: string }
 export type SettingSection = { title: string; sub: string; fields: SettingField[] }
 export const SETTINGS: SettingSection[] = [
-  { title: "About", sub: "How this automation shows up across Moneiva.", fields: [
+  { title: "About", sub: "How this workflow shows up across Moneiva.", fields: [
     { label: "Name", value: "Damage report follow-up" },
     { label: "Description", value: "Reads the report, calls the site, then tells claims or the customer." },
   ] },

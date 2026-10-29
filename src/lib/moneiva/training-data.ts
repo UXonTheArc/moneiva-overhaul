@@ -180,6 +180,18 @@ export const RUNS: HistoryRun[] = [
 ]
 export const LATEST_RUN = "r3"
 
+/** The mailbox that feeds Training. Importing lives on the Training page because this is what it trains on. */
+export const EMAIL_SOURCE = {
+  mailbox: "service@example.test",
+  meta: "199 threads in 3 imports · last import Sep 29 by Taylor Morgan · 8 facts learned",
+  readingMeta: "Importing the last 6 months · started today by Taylor Morgan",
+  readingDone: 472,
+  readingTotal: 1240,
+}
+
+/** Demo states for Training: ready (has threads), empty (nothing imported) and reading (first import running). */
+export type TrainingPhase = "ready" | "empty" | "reading"
+
 export const WRONG_REASONS = ["Not needed", "Wrong action", "Right action, wrong details"] as const
 
 /** The status box at the top of a thread: title, tone, and the label for what the Operator did. */

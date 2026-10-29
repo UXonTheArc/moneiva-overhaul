@@ -8,13 +8,10 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  FileText,
   History,
-  Mail,
   Plus,
   PlusCircle,
   Search,
-  Upload,
 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -46,10 +43,10 @@ import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { PageHeader } from "@/components/moneiva/page-header"
-import { ToneBadge } from "@/components/moneiva/status"
 import { DOCS, ME, REQUEST_TYPES, RULES, STAGES, type RequestType, type Rule, type Stage } from "@/lib/moneiva/data"
-import { EMAIL_HISTORY, FACT_COUNT, KNOWS, LEARN_INBOX_ITEM } from "@/lib/moneiva/playbook-data"
+import { FACT_COUNT, KNOWS, LEARN_INBOX_ITEM } from "@/lib/moneiva/playbook-data"
 import { RuleDialog, type NewRule } from "./dialogs"
+import { DocumentsTab } from "./documents-tab"
 import { StageMeter } from "./stage-meter"
 
 export type PlaybookTab = "types" | "rules" | "documents"
@@ -73,10 +70,12 @@ export function PlaybookView({
   initialTab,
   initialStage,
   initialType,
+  initialDoc = null,
 }: {
   initialTab: PlaybookTab
   initialStage: StageFilter
   initialType: string | null
+  initialDoc?: string | null
 }) {
   const [types, setTypes] = useState<RequestType[]>(REQUEST_TYPES)
   const [rules, setRules] = useState<Rule[]>(RULES)
@@ -166,7 +165,7 @@ export function PlaybookView({
       />
 
       <Tabs value={tab} onValueChange={(v) => changeTab(v as PlaybookTab)} className="gap-5 text-sm">
-        <TabsList>
+        <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none">
           <TabsTrigger value="types" className="px-3">
             Request types <CountBadge n={types.length} />
           </TabsTrigger>
@@ -278,7 +277,7 @@ export function PlaybookView({
         </TabsContent>
 
         <TabsContent value="documents">
-          <DocumentsTab />
+          <DocumentsTab initialDoc={initialDoc} />
         </TabsContent>
       </Tabs>
 
@@ -693,99 +692,6 @@ function RulesTab({
           </TableBody>
         </Table>
       </Card>
-    </div>
-  )
-}
-
-/* ---------------- Documents tab ---------------- */
-
-function DocumentsTab() {
-  const [q, setQ] = useState("")
-  const list = DOCS.filter((d) => d.name.toLowerCase().includes(q.trim().toLowerCase()))
-  const upload = () => toast("Upload documents", { description: "Pick PDF, Word, Excel or plain text files. Not part of this mockup yet." })
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-full max-w-[360px] min-w-[220px] flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label="Search documents" placeholder="Search documents" value={q} onChange={(e) => setQ(e.target.value)} className="pl-9" />
-        </div>
-        <span className="flex-1" />
-        <Button size="sm" onClick={upload}>
-          <Upload />
-          Upload documents
-        </Button>
-      </div>
-      <span className="text-[13px] text-muted-foreground">
-        What the Operator read to learn your business. Everything it learns shows under What it knows on the Request types tab.
-      </span>
-      <Card className="flex-row flex-wrap items-center gap-3.5 px-[18px] py-4">
-        <span className="grid size-9 place-items-center rounded-lg bg-muted">
-          <Mail className="size-4 text-muted-foreground" />
-        </span>
-        <div className="flex min-w-[240px] flex-1 flex-col gap-0.5">
-          <span className="font-medium">{EMAIL_HISTORY.name}</span>
-          <span className="text-[13px] text-muted-foreground">{EMAIL_HISTORY.meta}</span>
-        </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => toast("Import more email", { description: "Connect another mailbox or pick a wider date range. Not part of this mockup yet." })}
-        >
-          Import more
-        </Button>
-      </Card>
-      <Card className="gap-0 overflow-hidden py-0">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="pl-3.5">Document</TableHead>
-              <TableHead className="w-[150px]">Type</TableHead>
-              <TableHead className="w-[160px]">What it learned</TableHead>
-              <TableHead className="w-[200px]">Added</TableHead>
-              <TableHead className="w-[110px]">Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {list.map((d) => (
-              <TableRow key={d.name}>
-                <TableCell className="py-3 pl-3.5">
-                  <span className="inline-flex items-center gap-2 font-medium">
-                    <FileText className="size-4 text-muted-foreground" />
-                    {d.name}
-                  </span>
-                </TableCell>
-                <TableCell className="py-3 text-muted-foreground">{d.kind}</TableCell>
-                <TableCell className="py-3 text-muted-foreground">{d.facts}</TableCell>
-                <TableCell className="py-3 text-muted-foreground">
-                  {d.by} · {d.on}
-                </TableCell>
-                <TableCell className="py-3">
-                  <ToneBadge tone={d.state === "Read" ? "green" : "blue"}>{d.state}</ToneBadge>
-                </TableCell>
-              </TableRow>
-            ))}
-            {list.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={5} className="py-8 text-center text-muted-foreground">
-                  No documents match.
-                </TableCell>
-              </TableRow>
-            ) : null}
-          </TableBody>
-        </Table>
-      </Card>
-      <button
-        type="button"
-        onClick={upload}
-        className="flex flex-col items-center gap-1.5 rounded-xl border border-dashed px-4 py-6 text-center hover:bg-muted/40"
-      >
-        <Upload className="size-[18px] text-muted-foreground/70" />
-        <span className="font-medium">Drop files here to upload</span>
-        <span className="text-[13px] text-muted-foreground">
-          PDF, Word, Excel or plain text. The Operator reads each one and lists what it learned.
-        </span>
-      </button>
     </div>
   )
 }

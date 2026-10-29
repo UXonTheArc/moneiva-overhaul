@@ -15,6 +15,7 @@ import {
   KeyRound,
   Settings,
   Users,
+  Workflow,
   type LucideIcon,
 } from "lucide-react"
 
@@ -52,7 +53,13 @@ const NAV: NavGroup[] = [
       { title: "Training", icon: GraduationCap, href: "/training" },
     ],
   },
-  { label: "Build", items: [{ title: "Agents", icon: Bot, href: "/agents" }] },
+  {
+    label: "Build",
+    items: [
+      { title: "Agents", icon: Bot, href: "/agents" },
+      { title: "Workflows", icon: Workflow, href: "/workflows" },
+    ],
+  },
   {
     label: "Management",
     items: [

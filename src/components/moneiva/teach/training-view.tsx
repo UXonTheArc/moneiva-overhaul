@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowRight, Check, ChevronDown, Loader, MessageSquarePlus, Plus, Search, ThumbsDown, Upload, User } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, Loader, MessageSquarePlus, Plus, Search, ThumbsDown, User } from "lucide-react"
 import { toast } from "sonner"
 
 import { cn } from "@/lib/utils"
@@ -33,9 +33,11 @@ import {
   THREADS,
   WRONG_REASONS,
   type Thread,
+  type TrainingPhase,
   type TrainingTab,
 } from "@/lib/moneiva/training-data"
 import { NotRightDialog, RuleDialog } from "./dialogs"
+import { EmailSourceCard, ImportEmailDialog, TrainingEmpty, TrainingReading } from "./email-import"
 
 type Sub = "thread" | "actions" | "learned"
 type Verdict = "right" | "fixed"
@@ -60,7 +62,17 @@ function listLine(t: Thread) {
   return t.type
 }
 
-export function TrainingView({ initialTab, initialThread }: { initialTab: TrainingTab; initialThread: string | null }) {
+export function TrainingView({
+  initialTab,
+  initialThread,
+  initialPhase = "ready",
+}: {
+  initialTab: TrainingTab
+  initialThread: string | null
+  initialPhase?: TrainingPhase
+}) {
+  const [phase, setPhase] = useState<TrainingPhase>(initialPhase)
+  const [importOpen, setImportOpen] = useState(false)
   const [tab, setTab] = useState<TrainingTab>(initialTab)
   const [run, setRun] = useState(LATEST_RUN)
   const [sel, setSel] = useState<string | null>(() => {
@@ -116,6 +128,35 @@ export function TrainingView({ initialTab, initialThread }: { initialTab: Traini
     select(null)
   }
 
+  const importDialog = (
+    <ImportEmailDialog
+      open={importOpen}
+      onOpenChange={setImportOpen}
+      first={phase === "empty"}
+      onImport={() => {
+        if (phase === "empty") setPhase("reading")
+        else toast.success("Import started", { description: "New threads show up under Check first as they're read." })
+      }}
+    />
+  )
+
+  if (phase !== "ready") {
+    return (
+      <>
+        <PageHeader title="Training" description="Check what the Operator learned. Every fix makes it better at the next email." />
+        {phase === "empty" ? (
+          <TrainingEmpty onImport={() => setImportOpen(true)} />
+        ) : (
+          <>
+            <EmailSourceCard reading onImport={() => setImportOpen(true)} />
+            <TrainingReading />
+          </>
+        )}
+        {importDialog}
+      </>
+    )
+  }
+
   return (
     <>
       <PageHeader
@@ -124,12 +165,6 @@ export function TrainingView({ initialTab, initialThread }: { initialTab: Traini
         actions={
           isHistory ? (
             <>
-              <Button variant="outline" size="sm" asChild>
-                <Link href="/playbook?tab=documents">
-                  <Upload />
-                  Import more history
-                </Link>
-              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm">
@@ -171,7 +206,7 @@ export function TrainingView({ initialTab, initialThread }: { initialTab: Traini
       />
 
       <Tabs value={tab} onValueChange={(v) => changeTab(v as TrainingTab)} className="-mt-1 gap-3">
-        <TabsList>
+        <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none">
           <TabsTrigger value="history" className="px-3">
             From history<span className="font-normal text-muted-foreground">· Learn</span>
           </TabsTrigger>
@@ -181,6 +216,8 @@ export function TrainingView({ initialTab, initialThread }: { initialTab: Traini
         </TabsList>
         <span className="text-[13px] text-muted-foreground">{copy.hint}</span>
       </Tabs>
+
+      {isHistory ? <EmailSourceCard reading={false} onImport={() => setImportOpen(true)} /> : null}
 
       <div className="flex flex-col items-start gap-5 text-sm lg:flex-row">
         <Card className="w-full gap-0 p-2.5 lg:w-80 lg:shrink-0">
@@ -341,6 +378,7 @@ export function TrainingView({ initialTab, initialThread }: { initialTab: Traini
           />
         </>
       ) : null}
+      {importDialog}
     </>
   )
 }
@@ -470,7 +508,7 @@ function ThreadDetail({
       </Card>
 
       <Tabs value={sub} onValueChange={(v) => setSub(v as Sub)} className="gap-4">
-        <TabsList>
+        <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden scrollbar-none">
           <TabsTrigger value="thread" className="px-3">
             Email thread <Count n={t.emails.length} />
           </TabsTrigger>

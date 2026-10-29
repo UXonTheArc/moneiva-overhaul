@@ -5,7 +5,7 @@ import { REQUEST_TYPES, type RequestType } from "./data"
 
 export type AgentId = Agent["id"]
 
-/** Step kinds on a canvas, with their color. Shared with Automations. */
+/** Step kinds on a canvas, with their color. Shared with Workflows. */
 export const STEP_COLOR: Record<string, string> = {
   "Starts when": "#52525b",
   Agent: "#2f5fa7",
@@ -42,7 +42,7 @@ export const FLOWS: Record<AgentId, FlowStep[]> = {
     { kind: "Record", title: "Log to Activity", sub: "Recording, transcript and the new ETA" },
   ],
   osd: [
-    { kind: "Starts when", title: "Started by an automation", sub: "Damage report follow-up hands it the site, PRO and date", link: "Open the automation", href: "/agents/automations/damage-report" },
+    { kind: "Starts when", title: "Started by a workflow", sub: "Damage report follow-up hands it the site, PRO and date", link: "Open the workflow", href: "/workflows/damage-report" },
     { kind: "Agent", title: "Jordan calls the delivery site", sub: "Asks about pieces, condition and photos" },
     { kind: "Check", title: "Did someone answer?", sub: "No: leave a voicemail and try again in 2 hours, up to 3 times." },
     { kind: "Action", title: "Hand back what it learned", sub: "Pieces received, damage noted, photos requested" },
@@ -93,17 +93,17 @@ export const RUNSET: Record<AgentId, RunSetting[]> = {
   ],
 }
 
-/** Automations that use each agent: name, how, link. */
+/** Workflows that use each agent: name, how, link. */
 export type UsedIn = { name: string; sub: string; href: string }
 export const USED: Record<AgentId, UsedIn[]> = {
   op: [
-    { name: "Damage report follow-up", sub: "Reads the report first, then OS&D check calls takes over", href: "/agents/automations/damage-report" },
-    { name: "Late load updates", sub: "Emails the customer the new ETA", href: "/agents/automations" },
-    { name: "Missed call follow-up", sub: "Emails callers who left a voicemail", href: "/agents/automations" },
+    { name: "Damage report follow-up", sub: "Reads the report first, then OS&D check calls takes over", href: "/workflows/damage-report" },
+    { name: "Late load updates", sub: "Emails the customer the new ETA", href: "/workflows" },
+    { name: "Missed call follow-up", sub: "Emails callers who left a voicemail", href: "/workflows" },
   ],
-  phone: [{ name: "Missed call follow-up", sub: "Its voicemails start this automation", href: "/agents/automations" }],
-  check: [{ name: "Late load updates", sub: "Its new ETAs go to the Operator to email out", href: "/agents/automations" }],
-  osd: [{ name: "Damage report follow-up", sub: "Calls the site after the Operator reads the report", href: "/agents/automations/damage-report" }],
+  phone: [{ name: "Missed call follow-up", sub: "Its voicemails start this workflow", href: "/workflows" }],
+  check: [{ name: "Late load updates", sub: "Its new ETAs go to the Operator to email out", href: "/workflows" }],
+  osd: [{ name: "Damage report follow-up", sub: "Calls the site after the Operator reads the report", href: "/workflows/damage-report" }],
   cat: [],
 }
 

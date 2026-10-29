@@ -1,14 +1,6 @@
-import { Suspense } from "react"
+import { redirect } from "next/navigation"
 
-import { AutomationsList } from "@/components/moneiva/agents/automations-list"
-import { Page } from "@/components/moneiva/page-header"
-
-export default function AutomationsPage() {
-  return (
-    <Page title="Agents">
-      <Suspense>
-        <AutomationsList />
-      </Suspense>
-    </Page>
-  )
+/** Workflows moved out of Agents to their own page. */
+export default function OldAutomationsPage() {
+  redirect("/workflows")
 }
